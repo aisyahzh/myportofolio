@@ -158,6 +158,7 @@ def education_star(request, education_id):
 
 
 @api_view(["POST"])
+@authentication_classes([TokenAuthentication, SessionAuthentication])
 @permission_classes([IsAuthenticated])
 def api_logout(request):
     if request.auth is not None:
